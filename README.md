@@ -27,10 +27,12 @@ For instructors grading written work. Reads student prose submissions (essays, r
 
 ### [`humanizer`](./humanizer/) — Strip AI-writing tells from text
 
-Edits text to remove patterns that mark it as AI-generated: inflated symbolism, em dash overuse, rule-of-three abuse, AI vocabulary words, "it's not X, it's Y" negation, throat-clearing openers, and ~25 other documented tells. Based on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide. Includes a "VOICE PROFILE" section you can customize so the humanized output sounds like *you*, not like generic clean prose.
+Edits text to remove patterns that mark it as AI-generated: inflated symbolism, em dash overuse, rule-of-three abuse, AI vocabulary words, "it's not X, it's Y" negation, throat-clearing openers, and ~35 other documented tells. Based on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide. Includes a "VOICE PROFILE" section you can customize so the humanized output sounds like *you*, not like generic clean prose.
+
+The Wikipedia page changes often, and what counts as a "current" sign shifts as new models ship. The skill records the revision it was synced to (December 2026 right now) in `humanizer/wikipedia-sync.json`. Run `python3 humanizer/scripts/wiki_signs_check.py` to see whether the page has moved since then, or add `--diff` to see what changed, section by section. The December 2026 sync added rules 32-39: vague "associated with" links, hedging disclaimers about sources, over-stressing what listings say, process-narrating commit messages, leftover placeholders, `utm_source=chatgpt.com`-style artifacts, Markdown where it won't render, and the flat comma-and-period prose newer models write now that they avoid em dashes.
 
 - **Triggers:** "humanize this", "make this sound less like AI", "remove AI tells from this draft"
-- **Credit:** Adapted from [blader/humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT). The pattern catalog is his; this version adds a customizable voice profile. His license is included at [`humanizer/LICENSE`](./humanizer/LICENSE).
+- **Credit:** Adapted from [blader/humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT). The pattern catalog is his; this version adds a customizable voice profile, the patterns from later revisions of the Wikipedia page, and the sync checker. His license is included at [`humanizer/LICENSE`](./humanizer/LICENSE).
 
 ### [`seo-audit`](./seo-audit/) — Comprehensive SEO site audit
 
